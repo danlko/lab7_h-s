@@ -16,9 +16,7 @@ services:
       - DISPLAY=${DISPLAY}
       - QT_X11_NO_MITSHM=1
       - GZ_VERSION=harmonic
-      # Вказуємо шлях до бібліотек Windows/WSL:
       - LD_LIBRARY_PATH=/usr/lib/wsl/lib
-      # Use WSL's D3D12 GPU bridge and select the integrated Radeon explicitly.
       - MESA_LOADER_DRIVER_OVERRIDE=d3d12
       - MESA_D3D12_DEFAULT_ADAPTER_NAME=AMD Radeon
 
@@ -26,9 +24,7 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix
       - ${HOME}/.Xauthority:/home/ros/.Xauthority:rw
       - ./fpv_labs:/home/ros/ros2_ws/src/fpv_labs
-      # Лабораторна 7: скрипти аналізу, журнали QGroundControl і результати
       - ./lab7:/home/ros/lab7
-      # Прокидаємо всю директорію WSL, щоб охопити і lib, і drivers:
       - /usr/lib/wsl:/usr/lib/wsl
 
     devices:
